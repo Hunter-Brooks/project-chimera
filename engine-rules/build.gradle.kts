@@ -1,0 +1,4 @@
+dependencies {
+    implementation(project(":engine-events"))
+    implementation(project(":engine-effects"))
+}

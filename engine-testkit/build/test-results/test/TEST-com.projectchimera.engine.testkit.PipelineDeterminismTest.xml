@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.projectchimera.engine.testkit.PipelineDeterminismTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-07-01T03:49:04" hostname="DESKTOP-K1MQ2AP" time="0.039">
+  <properties/>
+  <testcase name="effects execute in declared priority order()" classname="com.projectchimera.engine.testkit.PipelineDeterminismTest" time="0.023"/>
+  <testcase name="same state and seed produce identical output over repeated runs()" classname="com.projectchimera.engine.testkit.PipelineDeterminismTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
