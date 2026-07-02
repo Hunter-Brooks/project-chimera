@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.projectchimera.engine.testkit.Phase4ReplayDeterminismTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-07-02T00:28:13" hostname="DESKTOP-K1MQ2AP" time="0.077">
+  <properties/>
+  <testcase name="replay deterministic for multiple battle scenarios()" classname="com.projectchimera.engine.testkit.Phase4ReplayDeterminismTest" time="0.077"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

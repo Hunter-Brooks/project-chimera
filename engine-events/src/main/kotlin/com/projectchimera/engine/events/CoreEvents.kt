@@ -79,9 +79,21 @@ data class DamageApplied(
     override val metadata: EventMetadata = EventMetadata.pending()
 ) : Event
 
+data class ArmorChanged(
+    val targetId: String,
+    val amount: Int,
+    override val metadata: EventMetadata = EventMetadata.pending()
+) : Event
+
 data class CriticalHit(
     val sourceId: String,
     val targetId: String,
+    override val metadata: EventMetadata = EventMetadata.pending()
+) : Event
+
+data class CharacterDied(
+    val characterId: String,
+    val sourceId: String? = null,
     override val metadata: EventMetadata = EventMetadata.pending()
 ) : Event
 
@@ -100,6 +112,18 @@ data class StatusRemoved(
 data class EnergyChanged(
     val actorId: String,
     val amount: Int,
+    override val metadata: EventMetadata = EventMetadata.pending()
+) : Event
+
+data class CooldownsReduced(
+    val actorId: String,
+    val reducedAbilityIds: List<String>,
+    override val metadata: EventMetadata = EventMetadata.pending()
+) : Event
+
+data class PassiveTriggered(
+    val actorId: String,
+    val passiveId: String,
     override val metadata: EventMetadata = EventMetadata.pending()
 ) : Event
 

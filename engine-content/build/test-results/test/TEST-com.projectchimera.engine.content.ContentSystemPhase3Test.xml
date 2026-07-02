@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.projectchimera.engine.content.ContentSystemPhase3Test" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-07-02T00:28:14" hostname="DESKTOP-K1MQ2AP" time="0.059">
+  <properties/>
+  <testcase name="enemy composition uses same species and class primitives as player()" classname="com.projectchimera.engine.content.ContentSystemPhase3Test" time="0.006"/>
+  <testcase name="validation rejects unsupported status stack behavior()" classname="com.projectchimera.engine.content.ContentSystemPhase3Test" time="0.008"/>
+  <testcase name="keyword index lets rules target content by tag without bespoke branching()" classname="com.projectchimera.engine.content.ContentSystemPhase3Test" time="0.004"/>
+  <testcase name="content loader reads equivalent bundle from kotlin json and yaml()" classname="com.projectchimera.engine.content.ContentSystemPhase3Test" time="0.015"/>
+  <testcase name="status lifecycle applies stacks triggers and expires deterministically()" classname="com.projectchimera.engine.content.ContentSystemPhase3Test" time="0.016"/>
+  <testcase name="validation rejects class passive references to missing status()" classname="com.projectchimera.engine.content.ContentSystemPhase3Test" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

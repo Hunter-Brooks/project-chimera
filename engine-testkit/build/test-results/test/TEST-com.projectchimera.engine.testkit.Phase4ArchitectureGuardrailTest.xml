@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.projectchimera.engine.testkit.Phase4ArchitectureGuardrailTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-07-02T00:28:11" hostname="DESKTOP-K1MQ2AP" time="0.131">
+  <properties/>
+  <testcase name="combat engine forbids named content branching patterns()" classname="com.projectchimera.engine.testkit.Phase4ArchitectureGuardrailTest" time="0.131"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

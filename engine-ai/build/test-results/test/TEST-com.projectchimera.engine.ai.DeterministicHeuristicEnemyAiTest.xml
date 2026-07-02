@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.projectchimera.engine.ai.DeterministicHeuristicEnemyAiTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-07-02T00:28:12" hostname="DESKTOP-K1MQ2AP" time="0.077">
+  <properties/>
+  <testcase name="selects highest scoring action deterministically()" classname="com.projectchimera.engine.ai.DeterministicHeuristicEnemyAiTest" time="0.069"/>
+  <testcase name="same seed and options produce identical tie-break result()" classname="com.projectchimera.engine.ai.DeterministicHeuristicEnemyAiTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

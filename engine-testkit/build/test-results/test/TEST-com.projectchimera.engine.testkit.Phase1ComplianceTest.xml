@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.projectchimera.engine.testkit.Phase1ComplianceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-07-01T03:49:04" hostname="DESKTOP-K1MQ2AP" time="0.08">
+<testsuite name="com.projectchimera.engine.testkit.Phase1ComplianceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-07-02T00:28:12" hostname="DESKTOP-K1MQ2AP" time="0.005">
   <properties/>
-  <testcase name="rule registry returns only matching subscribers()" classname="com.projectchimera.engine.testkit.Phase1ComplianceTest" time="0.075"/>
-  <testcase name="seeded random provider is deterministic and injectable()" classname="com.projectchimera.engine.testkit.Phase1ComplianceTest" time="0.002"/>
+  <testcase name="rule registry returns only matching subscribers()" classname="com.projectchimera.engine.testkit.Phase1ComplianceTest" time="0.003"/>
+  <testcase name="seeded random provider is deterministic and injectable()" classname="com.projectchimera.engine.testkit.Phase1ComplianceTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
