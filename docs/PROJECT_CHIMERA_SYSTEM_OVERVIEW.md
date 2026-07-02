@@ -556,17 +556,17 @@ val enemy = factory.createEnemy(
 
 ### Test Suite (27+ Tests)
 
-| Phase   | Test Class                          | Test Count | Focus                                     |
-| ------- | ----------------------------------- | ---------- | ----------------------------------------- |
-| 1       | `Phase1ComplianceTest`              | 3          | Rule registry, RNG, determinism           |
-| 2       | `Phase2CombatSliceTest`             | 8          | Damage pipeline, turn economy, targeting  |
-| 3       | `Phase3DataDrivenContentTest`       | 2          | Data-only content, keyword indexing       |
-| 4-01    | `Phase4ReplayDeterminismTest`       | 1          | Multi-scenario replay (40+ iterations)    |
+| Phase   | Test Class                          | Test Count | Focus                                       |
+| ------- | ----------------------------------- | ---------- | ------------------------------------------- |
+| 1       | `Phase1ComplianceTest`              | 3          | Rule registry, RNG, determinism             |
+| 2       | `Phase2CombatSliceTest`             | 8          | Damage pipeline, turn economy, targeting    |
+| 3       | `Phase3DataDrivenContentTest`       | 2          | Data-only content, keyword indexing         |
+| 4-01    | `Phase4ReplayDeterminismTest`       | 1          | Multi-scenario replay (40+ iterations)      |
 | 4-02    | `Phase4ContentScaleTest`            | 2          | YAML scale + internal JSON scale/perf gates |
-| 4-03    | `Phase4ArchitectureGuardrailTest`   | 1          | Named-content pattern scan (0 violations) |
-| 4-04    | `Phase4EventOrderingRegressionTest` | 3          | Armor absorption, multi-enemy, lethal     |
-| Support | `PipelineSafetyGuardrailTest`       | 2          | State mutation checks                     |
-| Support | `PipelineDeterminismTest`           | 1          | RNG determinism over 100+ runs            |
+| 4-03    | `Phase4ArchitectureGuardrailTest`   | 1          | Named-content pattern scan (0 violations)   |
+| 4-04    | `Phase4EventOrderingRegressionTest` | 3          | Armor absorption, multi-enemy, lethal       |
+| Support | `PipelineSafetyGuardrailTest`       | 2          | State mutation checks                       |
+| Support | `PipelineDeterminismTest`           | 1          | RNG determinism over 100+ runs              |
 
 **Total:** 27+ tests, all passing ✅
 

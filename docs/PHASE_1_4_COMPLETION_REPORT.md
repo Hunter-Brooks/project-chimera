@@ -98,14 +98,14 @@ Move mechanics expression into data so adding content requires no engine code ch
 
 ### Deliverables
 
-| Task                        | File(s)                                          | Status                                                                |
-| --------------------------- | ------------------------------------------------ | --------------------------------------------------------------------- |
-| **P3-01** Content schemas   | `engine-content/ContentModels.kt`                | ✅ Complete (6 schemas: Card, Ability, Species, Class, Relic, Status) |
+| Task                        | File(s)                                          | Status                                                                      |
+| --------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------- |
+| **P3-01** Content schemas   | `engine-content/ContentModels.kt`                | ✅ Complete (6 schemas: Card, Ability, Species, Class, Relic, Status)       |
 | **P3-02** Content loader    | `engine-content/ContentLoader.kt`                | ✅ Complete (YAML/Kotlin data loading + validation; JSON optional internal) |
-| **P3-03** Keyword/tag model | `engine-content/Keyword.kt` + lifecycle matching | ✅ Complete (normalized keywords, tag-based interactions)             |
-| **P3-04** Status lifecycle  | `engine-content/StatusLifecycleEngine.kt`        | ✅ Complete (tick, duration, stack, keyword filtering)                |
-| **P3-05** Character factory | `engine-content/ContentModels.kt`                | ✅ Complete (`CharacterFactory` species + class assembly)             |
-| **P3-06** Data-only test    | `Phase3DataDrivenContentTest.kt`                 | ✅ Complete (new card → keyword index → no engine changes)            |
+| **P3-03** Keyword/tag model | `engine-content/Keyword.kt` + lifecycle matching | ✅ Complete (normalized keywords, tag-based interactions)                   |
+| **P3-04** Status lifecycle  | `engine-content/StatusLifecycleEngine.kt`        | ✅ Complete (tick, duration, stack, keyword filtering)                      |
+| **P3-05** Character factory | `engine-content/ContentModels.kt`                | ✅ Complete (`CharacterFactory` species + class assembly)                   |
+| **P3-06** Data-only test    | `Phase3DataDrivenContentTest.kt`                 | ✅ Complete (new card → keyword index → no engine changes)                  |
 
 ### Key Schema Validations
 
