@@ -23,10 +23,10 @@
 
 ## Project Vision
 
-**Project Chimera** is a deterministic, data-driven tactical combat engine built in **pure Kotlin** for the modular character sheet ecosystem. The engine enables:
+**Project Chimera** is a deterministic, data-driven turn-based combat engine built in **pure Kotlin** for the modular character sheet ecosystem. The engine enables:
 
 - **Deterministic gameplay:** Replay any battle with identical outcome (same input + seed = same output)
-- **Data-driven mechanics:** Add new content (cards, abilities, statuses) via JSON/YAML without touching engine code
+- **Data-driven mechanics:** Add new content (cards, abilities, statuses) via YAML without touching engine code
 - **Keyword-based interactions:** All gameplay behavior driven by tags, not hardcoded named content
 - **Event-sourced architecture:** Every game change is an immutable event, enabling replay, analysis, and undo
 - **Modular design:** Seven independent modules with clean dependency boundaries
@@ -169,11 +169,11 @@ Loop Continues (new events re-enter pipeline)
 
 **Loaders & Utilities:**
 
-- `ContentLoader` — Load from JSON, YAML, Kotlin data
+- `ContentLoader` — Load from YAML and Kotlin data (JSON supported for internal tooling)
 - `ContentBundle` — Collection of all content types + validation
 - `Keyword` — Normalized tag for interactions
 - `StatusLifecycleEngine` — Tick statuses, filter by event/keyword, emit effects
-- `EnemyComposer` — Assemble enemy from species + class
+- `CharacterFactory` — Assemble entities (player, enemy, boss, NPC, summon) from species + class primitives
 - `AppliedStatus` — Runtime status instance (duration, stacks)
 
 **Validation Rules:**
@@ -186,7 +186,7 @@ Loop Continues (new events re-enter pipeline)
 **Responsibilities:**
 
 - Content schema definition and validation
-- JSON/YAML deserialization
+- YAML-first deserialization for content authoring
 - Keyword-based interaction model
 - Status lifecycle and ticking
 - Enemy composition
@@ -281,15 +281,15 @@ Loop Continues (new events re-enter pipeline)
 **Deliverables:**
 
 - 6 content schemas (Card, Ability, Species, Class, Relic, Status)
-- JSON/YAML content loader with validation
+- YAML/Kotlin content loader with validation (JSON optional internal)
 - Keyword/tag interaction model
 - StatusLifecycleEngine with tick, duration, stack behavior
-- EnemyComposer from shared primitives
+- CharacterFactory from shared primitives
 - "New card via data only" integration test
 
 **Exit Criteria:** ✅ PASSED
 
-- New card addable via JSON only
+- New card addable via YAML only
 - Keywords drive interactions without branching
 - Status lifecycle deterministic
 
@@ -508,8 +508,8 @@ data class ContentBundle(
 ### Loading
 
 ```kotlin
-val json = File("content.json").readText()
-val bundle = ContentLoader.fromJson(json)
+val yaml = File("content.yaml").readText()
+val bundle = ContentLoader.fromYaml(yaml)
 bundle.validate() // Throws if invalid
 ```
 
@@ -541,8 +541,9 @@ val result = engine.tick(
 ### Enemy Composition
 
 ```kotlin
-val composer = EnemyComposer(contentBundle)
-val enemy = composer.compose(
+val factory = CharacterFactory(contentBundle)
+val enemy = factory.createEnemy(
+  id = "enemy-1",
   speciesId = "species-goblin",
   classId = "class-warrior"
 )
@@ -561,7 +562,7 @@ val enemy = composer.compose(
 | 2       | `Phase2CombatSliceTest`             | 8          | Damage pipeline, turn economy, targeting  |
 | 3       | `Phase3DataDrivenContentTest`       | 2          | Data-only content, keyword indexing       |
 | 4-01    | `Phase4ReplayDeterminismTest`       | 1          | Multi-scenario replay (40+ iterations)    |
-| 4-02    | `Phase4ContentScaleTest`            | 2          | JSON/YAML scale, performance gates        |
+| 4-02    | `Phase4ContentScaleTest`            | 2          | YAML scale + internal JSON scale/perf gates |
 | 4-03    | `Phase4ArchitectureGuardrailTest`   | 1          | Named-content pattern scan (0 violations) |
 | 4-04    | `Phase4EventOrderingRegressionTest` | 3          | Armor absorption, multi-enemy, lethal     |
 | Support | `PipelineSafetyGuardrailTest`       | 2          | State mutation checks                     |
@@ -625,14 +626,14 @@ project-chimera/
 ├── engine-content/
 │   ├── src/main/kotlin/com/projectchimera/engine/content/
 │   │   ├── ContentModels.kt              (6 schemas, ContentBundle, validation)
-│   │   ├── ContentLoader.kt              (JSON/YAML/Kotlin loading)
+│   │   ├── ContentLoader.kt              (YAML/Kotlin loading; JSON optional internal)
 │   │   ├── Keyword.kt                    (Keyword class, normalization)
 │   │   ├── StatusLifecycleEngine.kt      (Status ticking, lifecycle)
-│   │   ├── EnemyComposer.kt              (Enemy assembly)
+│   │   ├── CharacterFactory (in ContentModels.kt) (entity assembly)
 │   │   ├── AppliedStatus.kt              (Runtime status instance)
 │   │   └── LifecycleContext.kt           (Lifecycle ticking context)
 │   ├── src/test/kotlin/com/projectchimera/engine/content/
-│   │   ├── Phase4ContentScaleTest.kt     (JSON/YAML scale tests)
+│   │   ├── Phase4ContentScaleTest.kt     (YAML + internal JSON scale tests)
 │   │   └── ContentSystemPhase3Test.kt    (Content validation)
 │   └── build.gradle.kts
 │
@@ -709,7 +710,7 @@ println(CombatEventTraceFormatter.format(result.processedEvents))
 
 ```kotlin
 val json = File("content.json").readText()
-val bundle = ContentLoader.fromJson(json).validate()
+val bundle = ContentLoader.fromYaml(yaml).validate()
 
 // Access content
 bundle.cards.forEach { println("${it.id}: ${it.name}") }
@@ -730,22 +731,18 @@ bundle.statuses.forEach { println("${it.id} (duration=${it.duration})") }
 
 ### Create a Status
 
-```json
-{
-  "id": "status-frozen",
-  "name": "Frozen",
-  "duration": 3,
-  "stackBehavior": "replace",
-  "maxStacks": 1,
-  "keywords": ["cold", "debuff"],
-  "rules": [
-    {
-      "triggerEvent": "TurnStarted",
-      "effectType": "damage",
-      "amount": 2
-    }
-  ]
-}
+```yaml
+statuses:
+  - id: status-frozen
+    name: Frozen
+    duration: 3
+    stackBehavior: replace
+    maxStacks: 1
+    keywords: [cold, debuff]
+    rules:
+      - triggerEvent: TurnStarted
+        effectType: damage
+        amount: 2
 ```
 
 ### Validate Determinism
@@ -791,6 +788,18 @@ repeat(40) {
 - Basic AI (deterministic heuristic only)
 - No replay debugger with breakpoints
 
+### Engine v1.0 Freeze Policy
+
+The deterministic turn-based combat engine is considered stable at `engine-v1.0` once vertical slice requirements and deterministic validation are met.
+
+Post-freeze engine changes should occur only when:
+
+- a gameplay requirement cannot be implemented with existing engine systems
+- a defect must be corrected
+- performance or stability requires architectural adjustment
+
+Gameplay content additions should be implemented through YAML content and game-layer composition, not engine rewrites.
+
 ### Phase 5 Opportunities
 
 1. **Integration:** Connect to modular-char-sheet (frontend) and character-backend (persistence)
@@ -826,7 +835,7 @@ repeat(40) {
 Project Chimera has successfully delivered a **deterministic, data-driven, modular combat engine** that is:
 
 ✅ **Deterministic** — Same input + seed = identical output (validated 40+ times)  
-✅ **Data-Driven** — New content via JSON/YAML, zero engine changes  
+✅ **Data-Driven** — New content via YAML, zero engine changes  
 ✅ **Keyword-Based** — All interactions driven by tags, no hardcoding  
 ✅ **Event-Sourced** — Full audit trail, replay-able, immutable  
 ✅ **Tested** — 27+ tests, 0 failures, architecture guardrails  

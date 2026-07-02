@@ -15,7 +15,7 @@ This guide explains how to add gameplay content without changing combat engine c
 
 ## Authoring Workflow
 
-1. Add or edit content in JSON or YAML using the schemas in `engine-content`.
+1. Add or edit content in YAML using the schemas in `engine-content`.
 2. Ensure all IDs are unique and non-blank.
 3. Ensure each class references existing ability IDs.
 4. Ensure each class `passiveStatusIds` references existing status IDs.
@@ -29,6 +29,15 @@ This guide explains how to add gameplay content without changing combat engine c
    - `:engine-testkit:test`
 
 ## Ability/Data Model Notes
+
+All content types share base metadata through `ContentDefinition`:
+
+- id
+- name
+- description
+- keywords
+- ruleRefs
+- tags
 
 Abilities are modeled as data and resolved through action runtime definitions.
 A typical ability payload includes:

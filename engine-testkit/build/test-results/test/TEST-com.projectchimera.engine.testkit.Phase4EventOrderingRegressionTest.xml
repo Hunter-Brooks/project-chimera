@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.projectchimera.engine.testkit.Phase4EventOrderingRegressionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-07-02T00:28:11" hostname="DESKTOP-K1MQ2AP" time="0.16">
+<testsuite name="com.projectchimera.engine.testkit.Phase4EventOrderingRegressionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-07-02T01:11:32" hostname="DESKTOP-K1MQ2AP" time="0.007">
   <properties/>
-  <testcase name="killing one of multiple enemies does not prematurely declare victory()" classname="com.projectchimera.engine.testkit.Phase4EventOrderingRegressionTest" time="0.09"/>
-  <testcase name="lethal start-turn status resolves defeat before any player actions()" classname="com.projectchimera.engine.testkit.Phase4EventOrderingRegressionTest" time="0.064"/>
-  <testcase name="fully absorbed damage does not emit death events()" classname="com.projectchimera.engine.testkit.Phase4EventOrderingRegressionTest" time="0.003"/>
+  <testcase name="killing one of multiple enemies does not prematurely declare victory()" classname="com.projectchimera.engine.testkit.Phase4EventOrderingRegressionTest" time="0.001"/>
+  <testcase name="lethal start-turn status resolves defeat before any player actions()" classname="com.projectchimera.engine.testkit.Phase4EventOrderingRegressionTest" time="0.002"/>
+  <testcase name="fully absorbed damage does not emit death events()" classname="com.projectchimera.engine.testkit.Phase4EventOrderingRegressionTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

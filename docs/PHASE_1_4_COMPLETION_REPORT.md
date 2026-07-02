@@ -8,9 +8,9 @@
 
 ## Executive Summary
 
-Project Chimera has successfully delivered a **deterministic, data-driven combat engine** across all four planned phases. The system enforces immutable events, effect-only mutation, and keyword-driven gameplay without any hardcoded named-content branching in the combat engine.
+Project Chimera has successfully delivered a **deterministic, data-driven turn-based combat engine** across all four planned phases. The system enforces immutable events, effect-only mutation, and keyword-driven gameplay without any hardcoded named-content branching in the combat engine.
 
-**Key Achievement:** New gameplay content can be added via JSON/YAML **without touching engine code**.
+**Key Achievement:** New gameplay content can be added via YAML **without touching engine code**.
 
 ---
 
@@ -101,10 +101,10 @@ Move mechanics expression into data so adding content requires no engine code ch
 | Task                        | File(s)                                          | Status                                                                |
 | --------------------------- | ------------------------------------------------ | --------------------------------------------------------------------- |
 | **P3-01** Content schemas   | `engine-content/ContentModels.kt`                | ✅ Complete (6 schemas: Card, Ability, Species, Class, Relic, Status) |
-| **P3-02** Content loader    | `engine-content/ContentLoader.kt`                | ✅ Complete (JSON/YAML/Kotlin data loading + validation)              |
+| **P3-02** Content loader    | `engine-content/ContentLoader.kt`                | ✅ Complete (YAML/Kotlin data loading + validation; JSON optional internal) |
 | **P3-03** Keyword/tag model | `engine-content/Keyword.kt` + lifecycle matching | ✅ Complete (normalized keywords, tag-based interactions)             |
 | **P3-04** Status lifecycle  | `engine-content/StatusLifecycleEngine.kt`        | ✅ Complete (tick, duration, stack, keyword filtering)                |
-| **P3-05** Enemy composition | `engine-content/EnemyComposer.kt`                | ✅ Complete (species + class assembly)                                |
+| **P3-05** Character factory | `engine-content/ContentModels.kt`                | ✅ Complete (`CharacterFactory` species + class assembly)             |
 | **P3-06** Data-only test    | `Phase3DataDrivenContentTest.kt`                 | ✅ Complete (new card → keyword index → no engine changes)            |
 
 ### Key Schema Validations
@@ -143,7 +143,7 @@ fun tick(statuses: List<AppliedStatus>, context: LifecycleContext): LifecycleTic
 
 ### Acceptance Criteria Met
 
-- ✅ New card can be added via data only (JSON/YAML)
+- ✅ New card can be added via data only (YAML canonical)
 - ✅ Keywords drive interactions without content-name branching
 - ✅ Status lifecycle behavior is deterministic
 - ✅ Enemy composition works with shared content model
@@ -351,10 +351,10 @@ Configuration cache entry reused.
 | Requirement        | Implementation                                                                                                       | Status |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------- | ------ |
 | Content schemas    | `CardDefinition`, `AbilityDefinition`, `SpeciesDefinition`, `ClassDefinition`, `RelicDefinition`, `StatusDefinition` | ✅     |
-| Content loader     | `ContentLoader` with `.fromJson()`, `.fromYaml()`                                                                    | ✅     |
+| Content loader     | `ContentLoader` with `.fromYaml()` and `.fromKotlin()` (`.fromJson()` optional internal)                             | ✅     |
 | Keyword/tag model  | `Keyword` class with normalized matching                                                                             | ✅     |
 | Status lifecycle   | `StatusLifecycleEngine` with tick, duration, stack behavior                                                          | ✅     |
-| Enemy composition  | `EnemyComposer` from species + class                                                                                 | ✅     |
+| Character factory  | `CharacterFactory` from species + class primitives                                                                   | ✅     |
 | Data-only content  | `Phase3DataDrivenContentTest` → new card passes without engine changes                                               | ✅     |
 | No named branching | Zero hardcoded `if cardId == X` or `contains("cardName")`                                                            | ✅     |
 
@@ -378,7 +378,7 @@ project-chimera/
 ├── engine-events/       ✅ CoreEvents (15+ event types)
 ├── engine-rules/        ✅ Rule, Condition, RuleRegistry
 ├── engine-effects/      ✅ Effect interface, EffectPriority, EffectContext
-├── engine-content/      ✅ ContentModels, ContentLoader, StatusLifecycleEngine, EnemyComposer
+├── engine-content/      ✅ ContentModels, ContentLoader, StatusLifecycleEngine, CharacterFactory
 ├── engine-ai/           ✅ AI action selection
 ├── engine-testkit/      ✅ Phase1-4 tests + determinism harness
 └── docs/
@@ -485,7 +485,7 @@ Total Failures: 0
 1. **Performance Profiling:** Profile scale tests with larger datasets (10k+ cards)
 2. **Content Hot-Reload:** Support runtime content updates without restart
 3. **Replay Debugger:** Step through event replays with breakpoints
-4. **Content Authoring Tools:** GUI for content creation (alternative to JSON/YAML)
+4. **Content Authoring Tools:** GUI for content creation (alternative to manual YAML)
 
 ---
 

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.projectchimera.engine.testkit.Phase2CombatSliceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-07-02T00:28:12" hostname="DESKTOP-K1MQ2AP" time="0.05">
+<testsuite name="com.projectchimera.engine.testkit.Phase2CombatSliceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-07-02T01:11:31" hostname="DESKTOP-K1MQ2AP" time="0.138">
   <properties/>
-  <testcase name="targeted player decision attacks requested enemy()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.002"/>
-  <testcase name="trace formatter produces readable deterministic event chain()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.016"/>
-  <testcase name="start turn reduces cooldowns before energy restoration()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.004"/>
-  <testcase name="turn economy enforces one primary action per turn()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.003"/>
-  <testcase name="battle ends with victory when enemy dies()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.002"/>
-  <testcase name="single turn executes player and enemy actions deterministically()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.003"/>
-  <testcase name="invalid target falls back to first alive enemy()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.002"/>
+  <testcase name="targeted player decision attacks requested enemy()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.046"/>
+  <testcase name="trace formatter produces readable deterministic event chain()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.028"/>
+  <testcase name="start turn reduces cooldowns before energy restoration()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.042"/>
+  <testcase name="turn economy enforces one primary action per turn()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.001"/>
+  <testcase name="battle ends with victory when enemy dies()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.004"/>
+  <testcase name="single turn executes player and enemy actions deterministically()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.002"/>
+  <testcase name="invalid target falls back to first alive enemy()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.001"/>
   <testcase name="turn runner uses explicit player decision primary only()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.001"/>
-  <testcase name="damage pipeline events are emitted in correct order()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.002"/>
-  <testcase name="turn runner uses explicit player decision free only without energy spend()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.002"/>
-  <testcase name="free action window executes before primary without spending energy()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.002"/>
+  <testcase name="damage pipeline events are emitted in correct order()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.001"/>
+  <testcase name="turn runner uses explicit player decision free only without energy spend()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.001"/>
+  <testcase name="free action window executes before primary without spending energy()" classname="com.projectchimera.engine.testkit.Phase2CombatSliceTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

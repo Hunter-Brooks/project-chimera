@@ -4,7 +4,25 @@
 
 - Team velocity target: 1–2 engineers.
 - Estimate unit: **ideal engineering days**.
-- Goal: ship a deterministic combat vertical slice first, then scale content.
+- Goal: ship a deterministic turn-based combat engine vertical slice first, then scale content.
+
+## Parallel Roadmaps
+
+### Engine Roadmap
+
+- Engine Phase 1
+- Engine Phase 2
+- Engine Phase 3
+- Engine Phase 4
+- Engine Stable (v1.0)
+
+### Game Roadmap
+
+- Vertical Slice
+- Content Expansion
+- Meta Progression
+- Polish
+- Release
 
 ## Phase 1 — Engine Skeleton & Deterministic Core (Week 1)
 
@@ -62,7 +80,7 @@ Move mechanics expression into data so adding content requires no engine code ch
 | ID | Task | Estimate | Depends On | Done When |
 |---|---|---:|---|---|
 | P3-01 | Define content schemas for cards, abilities, species, classes, relics, statuses | 1.0d | P1-02 | Schema validated with sample datasets |
-| P3-02 | Implement content loader (JSON/YAML/Kotlin data) | 1.5d | P3-01 | Content loads into runtime models |
+| P3-02 | Implement content loader (YAML/Kotlin data; JSON optional internal) | 1.5d | P3-01 | Content loads into runtime models |
 | P3-03 | Implement keyword/tag interaction model | 1.0d | P3-01 | Rules can target keywords without bespoke code |
 | P3-04 | Implement rule-driven status lifecycle (duration/stack/expire) | 1.5d | P2-02, P3-02 | Burn-like status example works end-to-end |
 | P3-05 | Implement enemy composition from same primitives as player | 1.0d | P3-02, P2-04 | Enemy can be assembled from species+class+abilities+passives |
@@ -103,6 +121,33 @@ Ensure architecture remains stable at larger content scale and under replay/test
 - **M2 (End Week 2):** Playable combat vertical slice complete.
 - **M3 (End Week 3):** Data-driven content system complete.
 - **M4 (End Week 4):** Validation, scale testing, and hardening complete.
+
+## Engine Scope Freeze (v1.0)
+
+Declare the deterministic turn-based combat engine feature-complete once Phase 4 exit criteria are satisfied.
+
+After v1.0, engine changes should only happen when:
+
+- a gameplay feature cannot be implemented with existing engine systems
+- a defect exists
+- performance or stability requires architectural changes
+
+New gameplay content should not require engine rewrites.
+
+## Game Layer Transition Targets
+
+Primary post-engine systems should live in the game layer and compose the engine:
+
+- RunController
+- Map Generation
+- Node Progression
+- Reward Pipeline
+- Draft System
+- Economy
+- Shop
+- Boss Flow
+- Save/Load
+- Meta Progression
 
 ## Risk Register (Top 5)
 
