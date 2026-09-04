@@ -57,6 +57,14 @@ fun main(args: Array<String>) {
         return
     }
 
+    // If 'terminal' arg is provided, open the desktop terminal-mode window
+    if (args.contains("terminal")) {
+        SwingUtilities.invokeLater {
+            TerminalController().isVisible = true
+        }
+        return
+    }
+
     SwingUtilities.invokeLater {
         GameDesktopWindow().isVisible = true
     }
