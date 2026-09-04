@@ -176,6 +176,7 @@ class EmitPlayerActionWindowEffect(
         triggeringEvent: Event,
         context: EffectContext
     ): EffectResult<GameState> {
+        if (!state.player.isAlive) return EffectResult(state)
         if (state.enemies.none { it.isAlive }) return EffectResult(state)
 
         val events = state.plannedPlayerActions.map { actionId ->

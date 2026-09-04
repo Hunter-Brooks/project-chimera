@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.projectchimera.engine.testkit.PipelineSafetyGuardrailTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-07-02T01:11:32" hostname="DESKTOP-K1MQ2AP" time="0.009">
-  <properties/>
-  <testcase name="conditions and effect factories cannot mutate state without effects()" classname="com.projectchimera.engine.testkit.PipelineSafetyGuardrailTest" time="0.002"/>
-  <testcase name="pipeline aborts on non-terminating event chain()" classname="com.projectchimera.engine.testkit.PipelineSafetyGuardrailTest" time="0.006"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

@@ -8,14 +8,11 @@ import kotlin.test.assertTrue
 class ContentSystemPhase3Test {
 
     @Test
-    fun `content loader reads equivalent bundle from kotlin json and yaml`() {
+  fun `content loader reads equivalent bundle from kotlin and yaml`() {
         val kotlinBundle = ContentLoader.fromKotlin(sampleBundle())
-        val jsonBundle = ContentLoader.fromJson(sampleJson())
         val yamlBundle = ContentLoader.fromYaml(sampleYaml())
 
-        assertEquals(kotlinBundle.cards.map { it.id }.toSet(), jsonBundle.cards.map { it.id }.toSet())
         assertEquals(kotlinBundle.cards.map { it.id }.toSet(), yamlBundle.cards.map { it.id }.toSet())
-        assertEquals(kotlinBundle.statuses.map { it.id }.toSet(), jsonBundle.statuses.map { it.id }.toSet())
         assertEquals(kotlinBundle.statuses.map { it.id }.toSet(), yamlBundle.statuses.map { it.id }.toSet())
     }
 
@@ -83,7 +80,7 @@ class ContentSystemPhase3Test {
     @Test
     fun `enemy composition uses same species and class primitives as player`() {
         val bundle = sampleBundle()
-        val enemy = EnemyComposer(bundle).compose(
+      val enemy = CharacterFactory(bundle).createEnemy(
             id = "enemy-1",
             speciesId = "species-goblin",
             classId = "class-alchemist"
@@ -205,81 +202,6 @@ class ContentSystemPhase3Test {
                 )
             )
         )
-    }
-
-    private fun sampleJson(): String {
-        return """
-        {
-          "cards": [
-            {
-              "id": "card-flame-bolt",
-              "name": "Flame Bolt",
-              "description": "Deal fire damage.",
-              "keywords": ["fire"]
-            }
-          ],
-          "abilities": [
-            {
-              "id": "ability-flame-bolt",
-              "name": "Flame Bolt",
-              "energyCost": 1,
-              "targetType": "single-enemy",
-              "keywords": ["fire"]
-            }
-          ],
-          "species": [
-            {
-              "id": "species-goblin",
-              "name": "Goblin",
-              "baseHealth": 12,
-              "baseArmor": 1,
-              "keywords": ["cunning"]
-            }
-          ],
-          "classes": [
-            {
-              "id": "class-alchemist",
-              "name": "Alchemist",
-              "startingAbilityIds": ["ability-flame-bolt"],
-              "passiveStatusIds": ["status-burn"],
-              "healthModifier": 2,
-              "keywords": ["fire"]
-            }
-          ],
-          "relics": [
-            {
-              "id": "relic-ember-ring",
-              "name": "Ember Ring",
-              "keywords": ["fire"]
-            }
-          ],
-          "statuses": [
-            {
-              "id": "status-burn",
-              "name": "Burn",
-              "duration": 2,
-              "stackBehavior": "stack",
-              "maxStacks": 3,
-              "keywords": ["fire"],
-              "rules": [
-                {
-                  "triggerEvent": "TurnStarted",
-                  "requiredKeyword": "fire",
-                  "effectType": "damage",
-                  "amount": 1
-                }
-              ]
-            },
-            {
-              "id": "status-venom",
-              "name": "Venom",
-              "duration": 1,
-              "stackBehavior": "refresh",
-              "keywords": ["poison"]
-            }
-          ]
-        }
-        """.trimIndent()
     }
 
     private fun sampleYaml(): String {

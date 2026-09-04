@@ -1,6 +1,9 @@
 package com.projectchimera.engine.ai
 
+import com.projectchimera.engine.core.ActionProvider
 import com.projectchimera.engine.core.DeterministicRng
+import com.projectchimera.engine.core.GameState
+import com.projectchimera.engine.core.RuntimeAction
 
 fun interface EnemyActionSelector {
     fun selectAction(availableActions: List<String>, rng: DeterministicRng): Pair<String, DeterministicRng>
@@ -40,5 +43,17 @@ class DeterministicHeuristicEnemyAi : HeuristicEnemyActionSelector {
 
         val (index, nextRng) = rng.nextDeterministicInt(topCandidates.size)
         return topCandidates[index] to nextRng
+    }
+}
+
+class DeterministicEnemyActionProvider(
+    private val selector: EnemyActionSelector = DeterministicEnemyAi()
+) : ActionProvider {
+    override fun chooseAction(state: GameState): RuntimeAction? {
+        val availableActions = state.enemyActionDefinitions.keys.sorted()
+        if (availableActions.isEmpty()) return null
+
+        val (actionId, _) = selector.selectAction(availableActions, state.rng)
+        return RuntimeAction(actionId = actionId, targetId = state.player.id)
     }
 }

@@ -25,61 +25,81 @@ data class RuleRef(
     val ruleId: String
 )
 
+interface ContentDefinition {
+    val id: String
+    val name: String
+    val description: String
+    val keywords: Set<Keyword>
+    val ruleRefs: List<RuleRef>
+    val tags: Set<String>
+}
+
 data class CardDefinition(
-    val id: String,
-    val name: String,
-    val description: String = "",
-    val keywords: Set<Keyword> = emptySet(),
-    val ruleRefs: List<RuleRef> = emptyList()
-)
+    override val id: String,
+    override val name: String,
+    override val description: String = "",
+    override val keywords: Set<Keyword> = emptySet(),
+    override val ruleRefs: List<RuleRef> = emptyList(),
+    override val tags: Set<String> = emptySet()
+) : ContentDefinition
 
 data class AbilityDefinition(
-    val id: String,
-    val name: String,
+    override val id: String,
+    override val name: String,
+    override val description: String = "",
     val energyCost: Int = 0,
     val cooldown: Int = 0,
     val targetType: String = "single-enemy",
-    val keywords: Set<Keyword> = emptySet(),
-    val ruleRefs: List<RuleRef> = emptyList()
-)
+    override val keywords: Set<Keyword> = emptySet(),
+    override val ruleRefs: List<RuleRef> = emptyList(),
+    override val tags: Set<String> = emptySet()
+) : ContentDefinition
 
 data class SpeciesDefinition(
-    val id: String,
-    val name: String,
+    override val id: String,
+    override val name: String,
+    override val description: String = "",
     val baseHealth: Int = 10,
     val baseArmor: Int = 0,
     val baseShield: Int = 0,
-    val keywords: Set<Keyword> = emptySet(),
-    val ruleRefs: List<RuleRef> = emptyList()
-)
+    override val keywords: Set<Keyword> = emptySet(),
+    override val ruleRefs: List<RuleRef> = emptyList(),
+    override val tags: Set<String> = emptySet()
+) : ContentDefinition
 
 data class ClassDefinition(
-    val id: String,
-    val name: String,
+    override val id: String,
+    override val name: String,
+    override val description: String = "",
     val startingAbilityIds: List<String> = emptyList(),
     val passiveStatusIds: List<String> = emptyList(),
     val healthModifier: Int = 0,
-    val keywords: Set<Keyword> = emptySet(),
-    val ruleRefs: List<RuleRef> = emptyList()
-)
+    override val keywords: Set<Keyword> = emptySet(),
+    override val ruleRefs: List<RuleRef> = emptyList(),
+    override val tags: Set<String> = emptySet()
+) : ContentDefinition
 
 data class RelicDefinition(
-    val id: String,
-    val name: String,
-    val keywords: Set<Keyword> = emptySet(),
-    val ruleRefs: List<RuleRef> = emptyList()
-)
+    override val id: String,
+    override val name: String,
+    override val description: String = "",
+    override val keywords: Set<Keyword> = emptySet(),
+    override val ruleRefs: List<RuleRef> = emptyList(),
+    override val tags: Set<String> = emptySet()
+) : ContentDefinition
 
 data class StatusDefinition(
-    val id: String,
-    val name: String,
+    override val id: String,
+    override val name: String,
+    override val description: String = "",
     val duration: Int,
     val stackBehavior: String,
     val maxStacks: Int = 1,
-    val keywords: Set<Keyword> = emptySet(),
+    override val keywords: Set<Keyword> = emptySet(),
     val rules: List<StatusRuleDefinition> = emptyList(),
-    val ruleRefs: List<RuleRef> = emptyList()
-)
+    override val ruleRefs: List<RuleRef> = emptyList(),
+    override val tags: Set<String> = emptySet()
+) : ContentDefinition
 
 data class ContentBundle(
     val cards: List<CardDefinition> = emptyList(),
@@ -234,7 +254,7 @@ class StatusLifecycleEngine(
     }
 }
 
-data class EnemyComposition(
+data class CharacterComposition(
     val id: String,
     val speciesId: String,
     val classId: String,
@@ -246,14 +266,16 @@ data class EnemyComposition(
     val keywords: Set<Keyword>
 )
 
-class EnemyComposer(
+typealias EnemyComposition = CharacterComposition
+
+class CharacterFactory(
     private val bundle: ContentBundle
 ) {
-    fun compose(id: String, speciesId: String, classId: String): EnemyComposition {
+    fun create(id: String, speciesId: String, classId: String): CharacterComposition {
         val species = requireNotNull(bundle.species.firstOrNull { it.id == speciesId }) { "Unknown species: $speciesId" }
         val clazz = requireNotNull(bundle.classes.firstOrNull { it.id == classId }) { "Unknown class: $classId" }
 
-        return EnemyComposition(
+        return CharacterComposition(
             id = id,
             speciesId = species.id,
             classId = clazz.id,
@@ -264,6 +286,23 @@ class EnemyComposer(
             passiveStatusIds = clazz.passiveStatusIds,
             keywords = species.keywords + clazz.keywords
         )
+    }
+
+    fun createEnemy(id: String, speciesId: String, classId: String): CharacterComposition =
+        create(id = id, speciesId = speciesId, classId = classId)
+
+    fun createPlayer(id: String, speciesId: String, classId: String): CharacterComposition =
+        create(id = id, speciesId = speciesId, classId = classId)
+}
+
+@Deprecated("Use CharacterFactory instead")
+class EnemyComposer(
+    private val bundle: ContentBundle
+) {
+    private val factory = CharacterFactory(bundle)
+
+    fun compose(id: String, speciesId: String, classId: String): EnemyComposition {
+        return factory.createEnemy(id = id, speciesId = speciesId, classId = classId)
     }
 }
 
@@ -315,14 +354,16 @@ private data class CardDto(
     val name: String,
     val description: String = "",
     val keywords: List<String> = emptyList(),
-    val ruleRefs: List<String> = emptyList()
+    val ruleRefs: List<String> = emptyList(),
+    val tags: List<String> = emptyList()
 ) {
     fun toDomain(): CardDefinition = CardDefinition(
         id = id,
         name = name,
         description = description,
         keywords = keywords.map(::Keyword).toSet(),
-        ruleRefs = ruleRefs.map(::RuleRef)
+        ruleRefs = ruleRefs.map(::RuleRef),
+        tags = tags.toSet()
     )
 }
 
@@ -330,20 +371,24 @@ private data class CardDto(
 private data class AbilityDto(
     val id: String,
     val name: String,
+    val description: String = "",
     val energyCost: Int = 0,
     val cooldown: Int = 0,
     val targetType: String = "single-enemy",
     val keywords: List<String> = emptyList(),
-    val ruleRefs: List<String> = emptyList()
+    val ruleRefs: List<String> = emptyList(),
+    val tags: List<String> = emptyList()
 ) {
     fun toDomain(): AbilityDefinition = AbilityDefinition(
         id = id,
         name = name,
+        description = description,
         energyCost = energyCost,
         cooldown = cooldown,
         targetType = targetType,
         keywords = keywords.map(::Keyword).toSet(),
-        ruleRefs = ruleRefs.map(::RuleRef)
+        ruleRefs = ruleRefs.map(::RuleRef),
+        tags = tags.toSet()
     )
 }
 
@@ -351,20 +396,24 @@ private data class AbilityDto(
 private data class SpeciesDto(
     val id: String,
     val name: String,
+    val description: String = "",
     val baseHealth: Int = 10,
     val baseArmor: Int = 0,
     val baseShield: Int = 0,
     val keywords: List<String> = emptyList(),
-    val ruleRefs: List<String> = emptyList()
+    val ruleRefs: List<String> = emptyList(),
+    val tags: List<String> = emptyList()
 ) {
     fun toDomain(): SpeciesDefinition = SpeciesDefinition(
         id = id,
         name = name,
+        description = description,
         baseHealth = baseHealth,
         baseArmor = baseArmor,
         baseShield = baseShield,
         keywords = keywords.map(::Keyword).toSet(),
-        ruleRefs = ruleRefs.map(::RuleRef)
+        ruleRefs = ruleRefs.map(::RuleRef),
+        tags = tags.toSet()
     )
 }
 
@@ -372,20 +421,24 @@ private data class SpeciesDto(
 private data class ClassDto(
     val id: String,
     val name: String,
+    val description: String = "",
     val startingAbilityIds: List<String> = emptyList(),
     val passiveStatusIds: List<String> = emptyList(),
     val healthModifier: Int = 0,
     val keywords: List<String> = emptyList(),
-    val ruleRefs: List<String> = emptyList()
+    val ruleRefs: List<String> = emptyList(),
+    val tags: List<String> = emptyList()
 ) {
     fun toDomain(): ClassDefinition = ClassDefinition(
         id = id,
         name = name,
+        description = description,
         startingAbilityIds = startingAbilityIds,
         passiveStatusIds = passiveStatusIds,
         healthModifier = healthModifier,
         keywords = keywords.map(::Keyword).toSet(),
-        ruleRefs = ruleRefs.map(::RuleRef)
+        ruleRefs = ruleRefs.map(::RuleRef),
+        tags = tags.toSet()
     )
 }
 
@@ -394,13 +447,17 @@ private data class RelicDto(
     val id: String,
     val name: String,
     val keywords: List<String> = emptyList(),
-    val ruleRefs: List<String> = emptyList()
+    val description: String = "",
+    val ruleRefs: List<String> = emptyList(),
+    val tags: List<String> = emptyList()
 ) {
     fun toDomain(): RelicDefinition = RelicDefinition(
         id = id,
         name = name,
+        description = description,
         keywords = keywords.map(::Keyword).toSet(),
-        ruleRefs = ruleRefs.map(::RuleRef)
+        ruleRefs = ruleRefs.map(::RuleRef),
+        tags = tags.toSet()
     )
 }
 
@@ -423,21 +480,25 @@ private data class StatusRuleDto(
 private data class StatusDto(
     val id: String,
     val name: String,
+    val description: String = "",
     val duration: Int,
     val stackBehavior: String,
     val maxStacks: Int = 1,
     val keywords: List<String> = emptyList(),
     val rules: List<StatusRuleDto> = emptyList(),
-    val ruleRefs: List<String> = emptyList()
+    val ruleRefs: List<String> = emptyList(),
+    val tags: List<String> = emptyList()
 ) {
     fun toDomain(): StatusDefinition = StatusDefinition(
         id = id,
         name = name,
+        description = description,
         duration = duration,
         stackBehavior = stackBehavior,
         maxStacks = maxStacks,
         keywords = keywords.map(::Keyword).toSet(),
         rules = rules.map { it.toDomain() },
-        ruleRefs = ruleRefs.map(::RuleRef)
+        ruleRefs = ruleRefs.map(::RuleRef),
+        tags = tags.toSet()
     )
 }

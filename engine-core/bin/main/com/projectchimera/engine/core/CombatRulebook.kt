@@ -44,7 +44,9 @@ object CombatRulebook {
             Rule(
                 name = "auto-player-primary-action",
                 trigger = EnergyRestored::class,
-                conditions = listOf(Condition { state: GameState, _ -> state.enemies.any { it.isAlive } }),
+                conditions = listOf(Condition { state: GameState, _ ->
+                    state.player.isAlive && state.enemies.any { it.isAlive }
+                }),
                 effectFactories = listOf(
                     EffectFactory { _, _ ->
                         listOf<Effect<GameState>>(

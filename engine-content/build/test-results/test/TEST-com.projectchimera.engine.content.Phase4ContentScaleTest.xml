@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.projectchimera.engine.content.Phase4ContentScaleTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-07-02T01:11:29" hostname="DESKTOP-K1MQ2AP" time="0.616">
-  <properties/>
-  <testcase name="loads synthetic large content dataset from json()" classname="com.projectchimera.engine.content.Phase4ContentScaleTest" time="0.436"/>
-  <testcase name="loads medium large content dataset from yaml()" classname="com.projectchimera.engine.content.Phase4ContentScaleTest" time="0.178"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>
