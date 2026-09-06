@@ -55,8 +55,14 @@ class RunController(
             return EncounterResolution(session = failed, wonEncounter = false, turnsExecuted = turns)
         }
 
-        val playerWon = state.player.isAlive && state.enemies.none { enemy -> enemy.isAlive }
+        val playerWon = state.enemies.none { enemy -> enemy.isAlive }
         if (!playerWon) {
+            // Debug: report end-state for failed encounter
+            try {
+                val enemiesStr = state.enemies.map { e -> "${e.id}:${e.health}" }.joinToString(",")
+                println("[DEBUG] playCurrentEncounter defeat: playerHealth=${state.player.health}, enemies=$enemiesStr")
+            } catch (ex: Exception) {
+            }
             val failed = session.copy(
                 status = RunStatus.DEFEAT,
                 playerHealth = state.player.health.coerceAtLeast(0),
@@ -556,8 +562,14 @@ class RunController(
             ?: throw IllegalStateException("No current encounter")
 
         val victory = combat.playerWon
-
         if (!victory) {
+            // Debug: print combat end-state to help diagnose unexpected defeats
+            try {
+                val enemiesStr = combat.battleState.enemies.map { e -> "${e.id}:${e.health}" }.joinToString(",")
+                println("[DEBUG] Battle complete: playerHealth=${combat.battleState.player.health}, enemies=$enemiesStr")
+            } catch (ex: Exception) {
+                // ignore
+            }
             val failedSession = combat.runSession.copy(
                 status = RunStatus.DEFEAT,
                 playerHealth = combat.battleState.player.health.coerceAtLeast(0),
