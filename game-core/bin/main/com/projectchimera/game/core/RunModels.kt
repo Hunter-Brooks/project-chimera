@@ -200,7 +200,7 @@ data class CombatSession(
         get() = battleState.phase == com.projectchimera.engine.core.TurnPhase.PLAYER_ACTION
     
     val playerWon: Boolean
-        get() = isComplete && battleState.player.isAlive && battleState.enemies.none { it.isAlive }
+        get() = isComplete && battleState.enemies.none { it.isAlive }
 }
 
 /**

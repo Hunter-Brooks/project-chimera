@@ -83,8 +83,11 @@ private class GameDesktopWindow : JFrame("Project Chimera MVP Desktop") {
     private val loadButton = JButton("Load")
     private val menuButton = JButton("Main Menu")
     private val refreshButton = JButton("Refresh")
+    private val cardPanel = JPanel(FlowLayout(FlowLayout.LEFT, 8, 6))
+    private val enemyPanel = JPanel()
 
     private val statusLabel = JLabel("Ready")
+    private val energyLabel = JLabel("Energy: -")
     private val detailsArea = JTextArea()
 
     private var currentDraftOptions: List<DraftCard> = emptyList()
@@ -98,7 +101,10 @@ private class GameDesktopWindow : JFrame("Project Chimera MVP Desktop") {
 
         val topPanel = JPanel(BorderLayout(8, 8))
         topPanel.add(controlPanel(), BorderLayout.NORTH)
-        topPanel.add(statusLabel, BorderLayout.SOUTH)
+        val statusPanel = JPanel(FlowLayout(FlowLayout.LEFT, 8, 6))
+        statusPanel.add(statusLabel)
+        statusPanel.add(energyLabel)
+        topPanel.add(statusPanel, BorderLayout.SOUTH)
 
         detailsArea.isEditable = false
         detailsArea.lineWrap = true
@@ -106,9 +112,41 @@ private class GameDesktopWindow : JFrame("Project Chimera MVP Desktop") {
 
         add(topPanel, BorderLayout.NORTH)
         add(JScrollPane(detailsArea), BorderLayout.CENTER)
+        add(cardPanel, BorderLayout.SOUTH)
+        // Right-side enemy stats panel
+        enemyPanel.layout = javax.swing.BoxLayout(enemyPanel, javax.swing.BoxLayout.Y_AXIS)
+        enemyPanel.border = javax.swing.BorderFactory.createEmptyBorder(8,8,8,8)
+        enemyPanel.preferredSize = Dimension(260, 0)
+        add(enemyPanel, BorderLayout.EAST)
 
         wireActions()
         render(flow.state(message = "Desktop UI ready"))
+    }
+
+    private fun updateEnemyPanel(state: RunFlowState) {
+        enemyPanel.removeAll()
+        val combat = flow.getActiveCombat()
+        if (combat != null) {
+            val enemies = combat.battleState.enemies
+            enemies.forEachIndexed { idx, e: com.projectchimera.engine.core.CombatantState ->
+                val p = JPanel(FlowLayout(FlowLayout.LEFT))
+                val title = JLabel("[${idx}] ${e.id}")
+                title.font = title.font.deriveFont(12f)
+                p.add(title)
+                p.add(JLabel("HP: ${e.health}/${e.maxHealth}"))
+                p.add(JLabel("Armor: ${e.armor}"))
+                val statusText = if (e.statuses.isEmpty()) "-" else e.statuses.joinToString(",")
+                p.add(JLabel("Status: $statusText"))
+                if (!e.isAlive) {
+                    p.add(JLabel("(dead)"))
+                }
+                enemyPanel.add(p)
+            }
+        } else {
+            enemyPanel.add(JLabel("(No active combat)"))
+        }
+        enemyPanel.revalidate()
+        enemyPanel.repaint()
     }
 
     private fun controlPanel(): JPanel {
@@ -234,8 +272,18 @@ private class GameDesktopWindow : JFrame("Project Chimera MVP Desktop") {
 
     private fun render(state: RunFlowState) {
         statusLabel.text = buildStatus(state)
+        // Update energy display: show current combat energy if active
+        val combat = flow.getActiveCombat()
+        if (combat != null) {
+            val s = combat.battleState
+            energyLabel.text = "Energy: ${s.energy}/${s.maxEnergy}"
+        } else {
+            energyLabel.text = "Energy: -"
+        }
         detailsArea.text = buildDetails(state)
         updateDraftModel(state.session)
+        updateCardPanel(state)
+        updateEnemyPanel(state)
         updateControlEnablement(state.screen, state.session)
         // If there's a pending reward, surface the draft dialog once so users know to pick.
         val session = state.session
@@ -282,8 +330,6 @@ private class GameDesktopWindow : JFrame("Project Chimera MVP Desktop") {
         val session = state.session ?: return "Main Menu\n\nStart a new run or load a save."
 
         return buildString {
-            appendLine("Run ID: ${session.runId}")
-            appendLine("Status: ${session.status}")
             appendLine("Node: ${session.currentNodeIndex}/${session.map.size}")
             appendLine("Current Encounter: ${session.currentEncounter}")
             appendLine("HP: ${session.playerHealth}/${session.playerMaxHealth}")
@@ -291,14 +337,18 @@ private class GameDesktopWindow : JFrame("Project Chimera MVP Desktop") {
             appendLine("Deck Size: ${session.deck.size}")
             appendLine("Relics: ${if (session.relics.isEmpty()) "(none)" else session.relics.joinToString()}")
             appendLine()
-            appendLine("Map:")
-            session.map.forEachIndexed { index, encounter ->
-                val marker = when {
-                    index < session.currentNodeIndex -> "✓"
-                    index == session.currentNodeIndex && session.status == com.projectchimera.game.core.RunStatus.IN_PROGRESS -> "->"
-                    else -> "·"
+            // Do not show map while in active combat; keep map visible in non-combat run status
+            val inCombat = flow.getActiveCombat() != null
+            if (!inCombat) {
+                appendLine("Map:")
+                session.map.forEachIndexed { index, encounter ->
+                    val marker = when {
+                        index < session.currentNodeIndex -> "✓"
+                        index == session.currentNodeIndex && session.status == com.projectchimera.game.core.RunStatus.IN_PROGRESS -> "->"
+                        else -> "·"
+                    }
+                    appendLine("  $marker [$index] $encounter")
                 }
-                appendLine("  $marker [$index] $encounter")
             }
 
             val reward = session.pendingReward
@@ -329,6 +379,77 @@ private class GameDesktopWindow : JFrame("Project Chimera MVP Desktop") {
         if (model.size > 0) {
             draftCombo.selectedIndex = 0
         }
+    }
+
+    private fun updateCardPanel(state: RunFlowState) {
+        cardPanel.removeAll()
+        val session = state.session
+
+        // If reward draft screen, show draft options as clickable cards
+        if (state.screen == com.projectchimera.game.core.RunFlowScreen.REWARD_DRAFT && session?.pendingReward != null) {
+            val opts = session.pendingReward!!.draftOptions
+            opts.forEachIndexed { idx, card ->
+                val label = buildString {
+                    append("${card.name} (${card.id})")
+                    append(" | cost=${card.energyCost}")
+                    if (card.damage > 0) append(" dmg=${card.damage}")
+                    if (card.block > 0) append(" block=${card.block}")
+                }
+                val btn = JButton(label)
+                btn.addActionListener {
+                    safely { flow.chooseDraftByIndex(idx) }
+                }
+                cardPanel.add(btn)
+            }
+        } else {
+            // If in active combat, show hand cards for quick play
+            val combat = flow.getActiveCombat()
+            if (combat != null && combat.hand.isNotEmpty()) {
+                combat.hand.forEach { card ->
+                    val label = buildString {
+                        append("${card.name} (${card.id})")
+                        append(" | cost=${card.energyCost}")
+                        if (card.damage > 0) append(" dmg=${card.damage}")
+                        if (card.block > 0) append(" block=${card.block}")
+                    }
+                    val btn = JButton(label)
+                    btn.addActionListener {
+                        // Determine if card requires a target: attack cards (damage>0) require a target
+                        val requiresTarget = card.damage > 0
+                        if (!requiresTarget) {
+                            safely { flow.executeCombatAction(card.id, null) }
+                        } else {
+                            val alive = combat.battleState.enemies.filter { e: com.projectchimera.engine.core.CombatantState -> e.isAlive }
+                            if (alive.isEmpty()) {
+                                showWarning("No valid targets for ${card.name}.")
+                            } else if (alive.size == 1) {
+                                // Auto-target single enemy
+                                val targetId = alive.first().id
+                                safely { flow.executeCombatAction(card.id, targetId) }
+                            } else {
+                                // Multiple targets: show selection dialog
+                                val opts = alive.map { e: com.projectchimera.engine.core.CombatantState -> "${e.id}: ${e.health}/${e.maxHealth}" }.toTypedArray()
+                                val choice = JOptionPane.showInputDialog(this, "Select target for ${card.name}", "Select Target", JOptionPane.PLAIN_MESSAGE, null, opts, opts[0])
+                                if (choice != null) {
+                                    val choiceStr = choice.toString()
+                                    val chosenId = choiceStr.split(":").firstOrNull()?.trim()
+                                    if (!chosenId.isNullOrBlank()) {
+                                        safely { flow.executeCombatAction(card.id, chosenId) }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    cardPanel.add(btn)
+                }
+            } else {
+                // Fallback: small hint
+                cardPanel.add(JLabel("(No cards to show)"))
+            }
+        }
+
+        cardPanel.revalidate()
+        cardPanel.repaint()
     }
 
     private fun updateControlEnablement(screen: RunFlowScreen, session: RunSession?) {

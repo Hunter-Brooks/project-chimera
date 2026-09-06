@@ -4,6 +4,8 @@ plugins {
 
 dependencies {
     implementation(project(":game-core"))
+    implementation(project(":engine-core"))
+    implementation(project(":game-cli"))
 }
 
 application {

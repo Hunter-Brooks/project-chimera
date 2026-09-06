@@ -2,8 +2,8 @@
 
 This directory is organized by document purpose.
 
-**Last Updated:** January 2025
-**Status:** Phases 1–4 Complete | Phase 5 M5-A Complete (Interactive Combat + Deck-Building System)
+**Last Updated:** September 4, 2026
+**Status:** Phases 1–4 Complete | Phase 5 M5-A Complete (Interactive Combat + Deck-Building System); M5-B (Desktop UI integration) in progress
 
 ## Quick Start
 
@@ -27,6 +27,23 @@ This directory is organized by document purpose.
   - `auto` — instant victory testing shortcut (fast-forward node progression)
 
 Notes: the combat system uses a deck-building model (draw/discard/shuffle). Starter deck: 2× Strike (6 dmg, 1 cost) + 1× Defend (5 armor, 0 cost). Armor blocks incoming damage until the start of your next turn.
+
+## Next steps
+
+- **Immediate:** finish M5-B Desktop UI integration and clickable draft UI.
+- **Short-term:** update unit/integration tests for interactive combat flows and finalize M5-B docs.
+- **Medium-term:** M5-C Android MVVM integration and M5-D end-to-end playable gate validations.
+
+## M5-B Progress (Desktop UI)
+
+- Added in-window `terminal` mode support for the desktop app for parity with the CLI.
+- Desktop clickable card panel: hand and draft options are clickable and display `cost`, `dmg`, and `block`.
+- Right-side enemy stats panel shows per-enemy `HP`, `Armor`, and `Status` during combat.
+- Energy display added next to the status bar (`Energy: current/max`).
+- Auto-targeting when only one enemy is alive; target-selection dialog when multiple enemies are present.
+- Victory-condition fix: simultaneous deaths now count as player victory when all enemies are defeated.
+- Branch: `cmnd` contains the initial terminal-mode docs and scaffolding; core fixes are on `mvp` and can be merged/cherry-picked as desired.
+
 
 ## Structure
 
